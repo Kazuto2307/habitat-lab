@@ -196,7 +196,7 @@ if __name__ == "__main__":
     if any("gpt-5" in model for model in model_dict.values()) and use_gpt_human:
         temperature_dict = {temp: 1 for temp in temperature_dict}
 
-    profile_string_list, big_five_list = read_human_data_mypersonality(data_path)
+    #profile_string_list, big_five_list = read_human_data_mypersonality(data_path)
     times = ['9 am', '10 am', '11 am', '12 pm', 
             '1 pm', '2 pm', '3 pm', '4 pm', 
             '5 pm', '6 pm', '7 pm', '8 pm', '9 pm'
@@ -238,7 +238,8 @@ if __name__ == "__main__":
         print(dynamic_obj_room_mapping)
         print()
 
-        for i, (profile_string, big_five) in enumerate(zip(profile_string_list, big_five_list)):
+        #for i, (profile_string, big_five) in enumerate(zip(profile_string_list, big_five_list)):
+        for i in args.profile_indices:
             if args.profile_indices is not None:
                 if i not in args.profile_indices:
                     continue

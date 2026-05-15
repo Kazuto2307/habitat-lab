@@ -416,15 +416,22 @@ class OracleNavCoordinateAction(BaseVelAction, HumanoidJointAction):  # type: ig
 
             # Compute heading angle (2D calculation)
             robot_forward = robot_forward[[0, 2]]
-            rel_targ = rel_targ[[0, 2]]
+            # rel_targ = rel_targ[[0, 2]] luka change
+            rel_targ = np.array([rel_targ[0], rel_targ[2]], dtype=np.float32)
             rel_pos = (obj_targ_pos - robot_pos)[[0, 2]]
 
             angle_to_target = get_angle(robot_forward, rel_targ)
             angle_to_obj = get_angle(robot_forward, rel_pos)
 
+            # dist_to_final_nav_targ = np.linalg.norm(
+            #     (final_nav_targ - robot_pos)[[0, 2]] luka change
+            # )
+
+            nav_delta = final_nav_targ - robot_pos
             dist_to_final_nav_targ = np.linalg.norm(
-                (final_nav_targ - robot_pos)[[0, 2]]
+                np.array([nav_delta[0], nav_delta[2]], dtype=np.float32)
             )
+
 
             # Distance at which we don't need to check angle
             # this is because in some cases we may be very close to the object

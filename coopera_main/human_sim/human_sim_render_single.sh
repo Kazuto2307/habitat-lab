@@ -9,7 +9,7 @@
 # ./coopera_main/human_sim/human_sim_render_single.sh
 
 # Scene (sd) indices
-SCENES=(0)
+SCENES=(1 2)
 
 # Human / profile (i) indices
 PROFILES=(0 1 2 3 4 5 6 7 8 9)
@@ -33,7 +33,7 @@ for sd in "${SCENES[@]}"; do
 
         echo "Running sd=$sd, human=$human, day=$day, hour=$hour"
 
-        CUDA_VISIBLE_DEVICES="3" python coopera_main/human_sim/human_sim_render.py \
+        CUDA_VISIBLE_DEVICES="0" python coopera_main/human_sim/human_sim_render.py \
             --gpu-id "$GPU_ID" \
             --scene-indices "$sd" \
             --profile-indices "$human" \
