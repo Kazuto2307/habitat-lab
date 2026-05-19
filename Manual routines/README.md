@@ -66,6 +66,62 @@ python "Manual routines/render_manual_action.py" pick-place \
 before releasing. `--mode snap` places the held object exactly at the coordinate,
 which is useful for deterministic tiny demos.
 
+## 4. Render from free-text intention
+
+This path follows Coopera's original human-simulation structure more closely:
+the free text is treated as the human intention, not as a command parser input.
+The script creates the same minimal text structure Coopera uses
+(`Time: ...` + `Intention: ...`), retrieves similar motions with
+`sample_motion_by_similarity`, retrieves relevant static objects with
+`sample_obj_by_similarity`, then renders a `collaboration_2` type-1 predicate:
+walk to the selected static object and execute the selected free-form motion.
+
+```bash
+python "Manual routines/render_text_routine.py" \
+  --scene-index 0 \
+  --collab-type 2 \
+  --text "I want to relax in the living room"
+```
+
+To inspect what it retrieved before rendering, use `--dry-run`:
+
+```bash
+python "Manual routines/render_text_routine.py" \
+  --scene-index 0 \
+  --collab-type 2 \
+  --text "I want to relax in the living room" \
+  --dry-run
+```
+
+The printed JSON includes the selected motion, selected static object, top
+retrieved motions, top retrieved static objects, and the Coopera-style predicate
+act:
+
+```text
+[type, inter_obj_id, inter_obj_name, inhand_obj_name, motion]
+```
+
+You can choose a non-best retrieved candidate without changing the text:
+
+```bash
+python "Manual routines/render_text_routine.py" \
+  --scene-index 0 \
+  --collab-type 2 \
+  --text "I want to relax in the living room" \
+  --motion-rank 1 \
+  --object-rank 2
+```
+
+You can save the interpreted routine:
+
+```bash
+python "Manual routines/render_text_routine.py" \
+  --scene-index 0 \
+  --collab-type 2 \
+  --text "I want to relax in the living room" \
+  --save-routine "Manual routines/examples/generated_from_intention.json"
+```
+
 ## JSON format
 
 Minimal routine:
@@ -130,4 +186,3 @@ Targets can be object specs or positions:
   substring matches. If a substring is ambiguous, the error lists candidates.
 - The implementation reuses `coopera_main/skill_utils.py` primitives wherever
   possible and keeps all new code in this folder.
-
