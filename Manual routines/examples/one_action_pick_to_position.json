@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "scene_index": 0,
+  "collab_type": 2,
+  "output_name": "one_action_pick_to_position",
+  "render": {
+    "make_videos": true,
+    "extract_frames": false
+  },
+  "routine": [
+    {
+      "action": "pick_and_place",
+      "agent": "robot",
+      "pick": {
+        "kind": "dynamic",
+        "name": "REPLACE_WITH_DYNAMIC_OBJECT_NAME"
+      },
+      "place": {
+        "position": [1.0, 0.8, 1.0]
+      },
+      "mode": "snap"
+    }
+  ]
+}
+
