@@ -21,7 +21,7 @@ def build_coopera_intention_routine(
     extract_frames: bool = False,
     sentence_model: Any = None,
     sentence_model_name: str = "all-MiniLM-L6-v2",
-    sentence_model_device: str = "cuda:0",
+    sentence_model_device: str = "cpu",
 ) -> Dict[str, Any]:
     """
     Treat free text as Coopera's human intention and follow Coopera's original
@@ -154,7 +154,17 @@ def make_intention_conversation(time_label: str, intention: str) -> List[List[st
 def load_sentence_model(model_name: str, device: str) -> Any:
     from sentence_transformers import SentenceTransformer
 
-    return SentenceTransformer(model_name, device=device)
+    try:
+        return SentenceTransformer(model_name, device=device)
+    except Exception as exc:
+        message = str(exc).lower()
+        if "cuda" in device.lower() and ("out of memory" in message or "cuda" in message):
+            raise ManualRoutineError(
+                "SentenceTransformer failed on CUDA. Re-run with "
+                "`--embedding-device cpu` or free GPU memory. The manual "
+                "intention flow now uses CPU by default to avoid this."
+            ) from exc
+        raise
 
 
 def _select_ranked(items: List[Any], rank: int, label: str) -> Any:
@@ -169,4 +179,3 @@ def _expect_text(text: str) -> str:
     if not isinstance(text, str) or not text.strip():
         raise ManualRoutineError("Free-text intention cannot be empty.")
     return text.strip()
-

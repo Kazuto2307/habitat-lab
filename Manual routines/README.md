@@ -93,6 +93,29 @@ python "Manual routines/render_text_routine.py" \
   --dry-run
 ```
 
+By default this hides verbose Habitat/PyBullet engine logs and runs
+SentenceTransformer retrieval on CPU to avoid competing with Habitat for GPU
+memory. Use raw logs only when debugging:
+
+```bash
+python "Manual routines/render_text_routine.py" \
+  --scene-index 0 \
+  --collab-type 2 \
+  --text "I want to relax in the living room" \
+  --dry-run \
+  --show-engine-logs
+```
+
+If you explicitly want embeddings on GPU:
+
+```bash
+python "Manual routines/render_text_routine.py" \
+  --scene-index 0 \
+  --collab-type 2 \
+  --text "I want to relax in the living room" \
+  --embedding-device cuda:0
+```
+
 The printed JSON includes the selected motion, selected static object, top
 retrieved motions, top retrieved static objects, and the Coopera-style predicate
 act:
