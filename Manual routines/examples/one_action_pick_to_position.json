@@ -10,13 +10,14 @@
   "routine": [
     {
       "action": "pick_and_place",
-      "agent": "robot",
+      "agent": "human",
       "pick": {
         "kind": "dynamic",
-        "name": "REPLACE_WITH_DYNAMIC_OBJECT_NAME"
+        "name": "031_spoon_:0002"
       },
       "place": {
-        "position": [1.0, 0.8, 1.0]
+        "kind": "static",
+        "name": "REPLACE_WITH_DYNAMIC_OBJECT_NAME"
       },
       "mode": "snap"
     }

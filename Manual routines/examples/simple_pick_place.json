@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scene_index": 0,
   "collab_type": 2,
-  "output_name": "simple_pick_place",
+  "output_name": "human_cracker_to_desk_demo",
   "render": {
     "make_videos": true,
     "extract_frames": false
@@ -13,13 +13,12 @@
       "agent": "human",
       "pick": {
         "kind": "dynamic",
-        "name": "REPLACE_WITH_DYNAMIC_OBJECT_NAME"
+        "name": "003_cracker_box_:0000"
       },
       "place": {
         "kind": "static",
-        "name": "REPLACE_WITH_STATIC_OBJECT_NAME"
+        "name": "Edelweiss desk, ash/white"
       }
     }
   ]
 }
-
